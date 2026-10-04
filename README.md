@@ -1,7 +1,17 @@
-# RSA-2048 Secure Element IP Core (FPGA DE10-Nano)
-**PERURI Chip Hackathon 2026 — Kategori: IC Chip Design & FPGA Implementation**
+# RSA-2048 Hardware Cryptography Accelerator (FPGA DE10-Nano)
+**PERURI Chip Hackathon 2026 — Area Inovasi: 02. Hardware Cryptography Accelerator**
 
-Akselerator Kriptografi Hardware RSA-2048 berbasis arsitektur **Word-based CIOS Montgomery Multiplication** dan **Chinese Remainder Theorem (CRT)** untuk otentikasi identitas digital dan e-signature e-KTP nasional.
+Akselerator perangkat keras RSA-2048 berbasis arsitektur **Word-Level CIOS Montgomery Multiplication** dan **Chinese Remainder Theorem (CRT)** pada FPGA Cyclone V (DE10-Nano).
+
+---
+
+## Latar Belakang & Motivasi Desain
+Infrastruktur identitas digital dan Public Key Infrastructure (PKI) nasional di Indonesia (e-KTP, sertifikat digital X.509, e-meterai, dan sistem tanda tangan digital) masih sangat bergantung pada standar **RSA-2048**. 
+
+Menjalankan komputasi eksponensial modular 2048-bit secara murni pada CPU/perangkat lunak menimbulkan beban komputasi yang tinggi, latensi lambat, serta pemborosan daya. Proyek ini merancang **Hardware Cryptography Accelerator mandiri** pada fabric FPGA yang bertindak sebagai *coprocessor offloader*:
+* Menghilangkan beban komputasi kriptografi dari CPU utama (HPS ARM).
+* Memangkas waktu komputasi penandatanganan digital secara signifikan menggunakan akselerasi perangkat keras berbasis DSP dan algoritma RSA-CRT.
+* Menyediakan kompatibilitas penuh (*backward compatibility*) dengan ekosistem identitas dan tanda tangan digital nasional.
 
 ---
 
@@ -10,28 +20,31 @@ Akselerator Kriptografi Hardware RSA-2048 berbasis arsitektur **Word-based CIOS 
 ```
 RSA-FPGA/
 ├── docs/                 # Panduan, template proposal, dan paper ilmiah referensi
-│   ├── references/       # Paper "Analyzing & Comparing Montgomery Mult" (j37b.pdf)
+│   ├── references/       # Paper j37b.pdf (Koç, Acar, Kaliski - RSA Laboratories)
 │   ├── panduan.pdf       # Buku Panduan PERURI Chip Hackathon 2026
 │   └── template.txt      # Template resmi proposal kompetisi
 ├── model/                # Golden Software Models (Python)
-│   ├── model_cios.py     # Bit-accurate CIOS Montgomery Multiplier (32-bit word)
-│   └── model_rsa_crt.py  # End-to-end RSA-2048 CRT Digital Signature Model
+│   ├── montgomery.py     # Model CIOS Montgomery Multiplier 32-bit word
+│   ├── rsa_crt.py        # Modular Exponentiation & RSA-CRT Signature Generator
+│   └── verify.py         # Self-checking automated test suite
 ├── rtl/                  # Source Code SystemVerilog
-│   ├── core/             # Math Core: Montgomery Multiplier, 32x32 DSP datapath
-│   ├── control/          # FSM controller (Square & Multiply, CRT sequencing)
-│   ├── memory/           # Key Vault, register array, buffer memory
-│   └── bus/              # Avalon-MM / AXI-Lite bus slave interface
+│   ├── core/             # Math Unit: Montgomery CIOS Datapath, FSM, Exponentiation
+│   ├── control/          # System controller & sequencing
+│   ├── memory/           # Register array, buffer memory
+│   └── bus/              # Avalon-MM Slave Interface (ARM HPS interconnect)
 ├── sim/                  # Verifikasi & Simulasi
 │   ├── tb/               # Testbench SystemVerilog
 │   └── waves/            # VCD/FST waveform dumps
-├── syn/                  # Script sintesis & constraint (Quartus Prime, SDC)
-└── fpga/                 # Top-level integration & SoC DE10-Nano (Cyclone V)
+├── syn/                  # Script sintesis & constraint (Intel Quartus Prime)
+└── fpga/                 # Top-level integration board DE10-Nano (Cyclone V)
 ```
 
 ---
 
-## Standar & Referensi
-* **Algoritma:** Coarsely Integrated Operand Scanning (CIOS) Montgomery Multiplication (Çetin Kaya Koç, Tolga Acar, Burton S. Kaliski Jr. - RSA Laboratories, IEEE Micro 1996).
-* **Target Board:** Terasic DE10-Nano (Intel Cyclone V SoC 5CSEBA6U23I7).
-* **Word Size ($w$):** 32-bit.
-* **Operan:** 1024-bit per sub-core CRT ($s = 32$ words) menghasilkan tanda tangan RSA 2048-bit.
+## Spesifikasi Teknis
+* **Kategori Kompetisi:** Topik 02 — Hardware Cryptography Accelerator
+* **Target Board:** Terasic DE10-Nano (Intel Cyclone V SoC 5CSEBA6U23I7)
+* **Algoritma Aritmatika:** Coarsely Integrated Operand Scanning (CIOS) Montgomery Multiplier (IEEE Micro 1996)
+* **Skema Reduksi:** Chinese Remainder Theorem (CRT) Garner's Algorithm (2x 1024-bit core)
+* **Word Size ($W$):** 32-bit (kompatibel dengan bus internal Avalon-MM dan blok DSP FPGA)
+* **Operan:** Modulus 2048-bit (2x 1024-bit prime factors $p, q$)
