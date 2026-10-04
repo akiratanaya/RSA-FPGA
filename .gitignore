@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Quartus Prime / Synthesis
+db/
+incremental_db/
+output_files/
+*.rpt
+*.chg
+*.htm
+*.eqn
+*.pin
+*.sof
+*.pof
+*.jam
+*.jbc
+*.summary
+*.qws
+
+# Simulators (ModelSim, Questa, Verilator, Icarus, Cocotb)
+sim/waves/*.vcd
+sim/waves/*.fst
+work/
+transcript
+vsim.wlf
+*.log
+obj_dir/
+
+# OS / Editor
+.DS_Store
+*.swp
+*.bak
