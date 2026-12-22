@@ -1,5 +1,4 @@
 # RSA-2048 Hardware Cryptography Accelerator (FPGA DE10-Nano)
-**PERURI Chip Hackathon 2026 — Area Inovasi: 02. Hardware Cryptography Accelerator**
 
 Akselerator perangkat keras RSA-2048 berbasis arsitektur **Word-Level CIOS Montgomery Multiplication** dan **Chinese Remainder Theorem (CRT)** pada FPGA Cyclone V (DE10-Nano).
 
@@ -19,10 +18,8 @@ Menjalankan komputasi eksponensial modular 2048-bit secara murni pada CPU/perang
 
 ```
 RSA-FPGA/
-├── docs/                 # Panduan, template proposal, dan paper ilmiah referensi
+├── docs/                 # Paper ilmiah referensi
 │   ├── references/       # Paper j37b.pdf (Koç, Acar, Kaliski - RSA Laboratories)
-│   ├── panduan.pdf       # Buku Panduan PERURI Chip Hackathon 2026
-│   └── template.txt      # Template resmi proposal kompetisi
 ├── model/                # Golden Software Models (Python)
 │   ├── montgomery.py     # Model CIOS Montgomery Multiplier 32-bit word
 │   ├── rsa_crt.py        # Modular Exponentiation & RSA-CRT Signature Generator
@@ -42,7 +39,6 @@ RSA-FPGA/
 ---
 
 ## Spesifikasi Teknis
-* **Kategori Kompetisi:** Topik 02 — Hardware Cryptography Accelerator
 * **Target Board:** Terasic DE10-Nano (Intel Cyclone V SoC 5CSEBA6U23I7)
 * **Algoritma Aritmatika:** Coarsely Integrated Operand Scanning (CIOS) Montgomery Multiplier (IEEE Micro 1996)
 * **Skema Reduksi:** Chinese Remainder Theorem (CRT) Garner's Algorithm (2x 1024-bit core)
