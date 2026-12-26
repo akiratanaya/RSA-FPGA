@@ -4,6 +4,24 @@ Akselerator perangkat keras RSA-2048 berbasis arsitektur **Word-Level CIOS Montg
 
 ---
 
+## Arsitektur
+
+```mermaid
+flowchart LR
+    Host["Host (Avalon-MM)"] <--> Regs["Register file<br/>key, pesan, signature"]
+    Host --> CSR["Control / status"]
+    CSR --> FSM["Sequencer RSA-CRT"]
+    FSM --> NR["Newton-Raphson<br/>inverse"]
+    FSM --> EXP["Modular exponentiation<br/>(Montgomery CIOS)"]
+    FSM --> CRT["Garner CRT<br/>recombiner"]
+    Regs --> EXP
+    NR --> EXP
+    EXP --> CRT
+    CRT --> Regs
+```
+
+---
+
 ## Latar Belakang & Motivasi Desain
 Infrastruktur identitas digital dan Public Key Infrastructure (PKI) nasional di Indonesia (e-KTP, sertifikat digital X.509, e-meterai, dan sistem tanda tangan digital) masih sangat bergantung pada standar **RSA-2048**. 
 
